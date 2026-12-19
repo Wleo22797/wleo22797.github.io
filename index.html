@@ -14,7 +14,7 @@ document.querySelectorAll('button[data-hd]').forEach(b=>{
 
 const nav=document.querySelector('nav'), videos=[...document.querySelectorAll('#s1 video')];
 
-const cids=[44552030529, 44552290399, 44552290307];
+const bvid='BV1wVUazeEa4';
 const players=[];
 videos.forEach((v,i)=>{
  const figure=v.closest('figure'),hd=figure.querySelector('button');
@@ -30,7 +30,12 @@ videos.forEach((v,i)=>{
  frame.allow='autoplay; fullscreen; picture-in-picture';
  frame.allowFullscreen=true;frame.title=figure.querySelector('figcaption').lastChild.textContent.trim();
  frame.style.aspectRatio=v.width+'/'+v.height;
- v.before(launch,frame);hd.before(toggle);
+ const direct=document.createElement('a');
+ direct.href='https://www.bilibili.com/video/'+bvid+'/?p='+(i+1);
+ direct.target='_blank';direct.rel='noopener noreferrer';
+ direct.textContent='B 站分集 P'+(i+1)+' ↗';
+ direct.style.cssText='font-size:13px;margin-right:10px';
+ v.before(launch,frame);hd.before(toggle,direct);
  function select(local){
   v.pause();frame.removeAttribute('src');frame.hidden=true;
   launch.hidden=local;v.hidden=hd.hidden=!local;
@@ -41,7 +46,7 @@ videos.forEach((v,i)=>{
  launch.onclick=()=>{
   players.forEach(stop=>stop());
   launch.hidden=true;frame.hidden=false;
-  frame.src='https://player.bilibili.com/player.html?bvid=BV1wVUazeEa4&cid='+cids[i]+'&page='+(i+1)+'&danmaku=0&autoplay=1';
+  frame.src='https://player.bilibili.com/player.html?bvid='+bvid+'&p='+(i+1)+'&danmaku=0&autoplay=1';
  };
  players.push(()=>{if(!v.hidden)v.pause();else if(!frame.hidden)select(false)});
  v.addEventListener('play',()=>players.forEach((stop,j)=>{if(i!==j)stop()}));
