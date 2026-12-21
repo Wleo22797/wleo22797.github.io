@@ -17,14 +17,8 @@ const nav=document.querySelector('nav'), videos=[...document.querySelectorAll('#
 const original='BV1wVUazeEa4';
 const players=[];
 videos.forEach((v,i)=>{
- const [bvid,part]=[[original,1],[null,1],[original,2],[original,3]][i];
+ const [bvid,part]=[[original,1],['BV1QJUZzsE1r',1],[original,2],[original,3]][i];
  const figure=v.closest('figure'),hd=figure.querySelector('button');
- if(!bvid){
-  players.push(()=>v.pause());
-  v.addEventListener('play',()=>players.forEach((stop,j)=>{if(i!==j)stop()}));
-  hd.onclick();
-  return;
- }
  const toggle=document.createElement('button');
  toggle.type='button';
  const launch=document.createElement('button');
